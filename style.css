@@ -1,0 +1,650 @@
+:root {
+  /* =========================
+       LIGHT MODE - LATTE
+    ========================= */
+
+  --bg-color: #f3ead8;
+  --text-color: #2b2118;
+  --secondary-color: #766453;
+
+  --primary-color: #6f4e37;
+  --accent-color: #b9825b;
+  --light-accent: #d9b99b;
+
+  --border-color: #cdbda8;
+
+  --section-padding: 1.5rem 5%;
+}
+
+/* =========================
+   DARK MODE - ESPRESSO
+========================= */
+
+.light-mode {
+  --bg-color: #211812;
+  --text-color: #f3ead8;
+  --secondary-color: #b9a898;
+
+  --primary-color: #c69c78;
+  --accent-color: #d8ad87;
+  --light-accent: #6f5543;
+
+  --border-color: #4a382c;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  min-height: 100vh;
+
+  padding: var(--section-padding);
+
+  display: flex;
+  flex-direction: column;
+
+  /* =========================
+       NAVIGATION
+    ========================= */
+
+  .container {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+
+      color: var(--primary-color);
+
+      transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+
+      &:hover {
+        transform: translateX(5px);
+      }
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+
+      a {
+        position: relative;
+
+        text-decoration: none;
+
+        color: var(--secondary-color);
+
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+
+        &:hover {
+          color: var(--primary-color);
+
+          transform: translateY(-3px);
+        }
+
+        /* Sliding underline */
+
+        &::after {
+          content: "";
+
+          position: absolute;
+
+          left: 0;
+          bottom: -6px;
+
+          width: 0;
+          height: 2px;
+
+          background-color: var(--primary-color);
+
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  /* =========================
+       HERO CONTENT
+    ========================= */
+
+  .header-content {
+    flex: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    text-align: left;
+
+    /* =========================
+           HERO TEXT
+        ========================= */
+
+    .hero-text {
+      h1 {
+        font-size: clamp(3rem, 8vw, 7rem);
+
+        font-weight: 700;
+
+        color: var(--primary-color);
+
+        line-height: 1;
+
+        transition:
+          color 0.4s ease,
+          transform 0.4s ease;
+
+        &:hover {
+          transform: translateX(8px);
+        }
+
+        /* Typing cursor */
+
+        &::after {
+          content: "|";
+
+          margin-left: 5px;
+
+          color: var(--accent-color);
+
+          animation: blink 0.7s infinite;
+        }
+      }
+
+      p {
+        max-width: 550px;
+
+        margin-top: 1.5rem;
+
+        font-size: 1rem;
+
+        line-height: 1.7;
+
+        color: var(--secondary-color);
+      }
+
+      /* =========================
+               HERO BUTTONS
+            ========================= */
+
+      .hero-buttons {
+        display: flex;
+
+        gap: 1rem;
+
+        margin-top: 2rem;
+
+        a {
+          position: relative;
+
+          overflow: hidden;
+
+          padding: 0.8rem 1.5rem;
+
+          text-decoration: none;
+
+          color: var(--primary-color);
+
+          border: 1px solid var(--primary-color);
+
+          border-radius: 6px;
+
+          background-color: transparent;
+
+          transition:
+            color 0.3s ease,
+            transform 0.3s ease;
+
+          /* Sliding background */
+
+          &::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 100%;
+            height: 100%;
+
+            background-color: var(--primary-color);
+
+            transition: left 0.35s ease;
+
+            z-index: 0;
+          }
+
+          /* Button text */
+
+          span {
+            position: relative;
+
+            z-index: 1;
+
+            color: var(--primary-color);
+
+            transition: color 0.3s ease;
+          }
+
+          /* Hover */
+
+          &:hover {
+            transform: translateY(-4px);
+          }
+
+          &:hover::before {
+            left: 0;
+          }
+
+          &:hover span {
+            color: var(--bg-color);
+          }
+        }
+      }
+    }
+
+    /* =========================
+           HERO IMAGE
+        ========================= */
+
+    .hero-image {
+      position: relative;
+
+      img {
+        width: 350px;
+        height: 350px;
+
+        object-fit: cover;
+
+        border-radius: 20px;
+
+        border: 2px solid var(--primary-color);
+
+        filter: sepia(20%);
+
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease,
+          border-color 0.4s ease;
+      }
+
+      /* Image slides upward */
+
+      &:hover img {
+        transform: translate(-10px, -10px);
+
+        filter: sepia(0%);
+
+        border-color: var(--accent-color);
+      }
+
+      /* Image border */
+
+      &::before {
+        content: "";
+
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        top: 12px;
+        left: 12px;
+
+        border: 1px solid var(--light-accent);
+
+        border-radius: 20px;
+
+        z-index: -1;
+
+        transition:
+          transform 0.5s ease,
+          border-color 0.4s ease;
+      }
+
+      &:hover::before {
+        transform: translate(8px, 8px);
+
+        border-color: var(--accent-color);
+      }
+    }
+  }
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.section-about {
+  min-height: 100vh;
+
+  padding: var(--section-padding);
+
+  display: flex;
+  align-items: center;
+
+  background-color: var(--bg-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+
+  .container {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 5rem;
+
+    /* =========================
+           ABOUT CONTENT
+        ========================= */
+
+    .content {
+      flex: 1;
+
+      max-width: 600px;
+
+      .section-label {
+        margin-bottom: 1rem;
+
+        font-size: 0.75rem;
+
+        font-weight: bold;
+
+        letter-spacing: 3px;
+
+        color: var(--accent-color);
+      }
+
+      h2 {
+        font-size: clamp(2.5rem, 5vw, 5rem);
+
+        font-weight: 700;
+
+        line-height: 1.1;
+
+        color: var(--primary-color);
+
+        margin-bottom: 1.5rem;
+
+        transition:
+          color 0.4s ease,
+          transform 0.4s ease;
+
+        &:hover {
+          transform: translateX(8px);
+        }
+
+        span {
+          display: block;
+
+          color: var(--text-color);
+        }
+      }
+
+      .about-text {
+        max-width: 550px;
+
+        margin-bottom: 1rem;
+
+        font-size: 1rem;
+
+        line-height: 1.7;
+
+        color: var(--secondary-color);
+      }
+    }
+
+    /* =========================
+           ABOUT IMAGE
+        ========================= */
+
+    .about-image {
+      position: relative;
+
+      width: 350px;
+      height: 400px;
+
+      img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        border-radius: 20px;
+
+        border: 2px solid var(--primary-color);
+
+        filter: sepia(15%);
+
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease,
+          border-color 0.4s ease;
+      }
+
+      /* Image slides upward */
+
+      &:hover img {
+        transform: translate(-10px, -10px);
+
+        filter: sepia(0%);
+
+        border-color: var(--accent-color);
+      }
+
+      /* Decorative frame */
+
+      &::before {
+        content: "";
+
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        top: 12px;
+        left: 12px;
+
+        border: 1px solid var(--light-accent);
+
+        border-radius: 20px;
+
+        z-index: -1;
+
+        transition:
+          transform 0.5s ease,
+          border-color 0.4s ease;
+      }
+
+      &:hover::before {
+        transform: translate(8px, 8px);
+
+        border-color: var(--accent-color);
+      }
+    }
+  }
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-toggle {
+  margin-left: 1rem;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  color: var(--primary-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.4s ease;
+
+  &:hover {
+    background-color: var(--primary-color);
+
+    color: var(--bg-color);
+
+    border-color: var(--primary-color);
+
+    transform: rotate(180deg);
+  }
+}
+
+/* =========================
+   TYPING CURSOR
+========================= */
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  /* =========================
+       HEADER
+    ========================= */
+
+  .header {
+    .container {
+      flex-direction: column;
+
+      gap: 1.5rem;
+
+      .nav {
+        gap: 1rem;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+      }
+    }
+
+    .header-content {
+      flex-direction: column;
+
+      justify-content: center;
+
+      gap: 3rem;
+
+      .hero-text {
+        text-align: center;
+
+        p {
+          margin-left: auto;
+
+          margin-right: auto;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+
+          flex-wrap: wrap;
+        }
+      }
+
+      .hero-image {
+        img {
+          width: 260px;
+          height: 260px;
+        }
+      }
+    }
+  }
+
+  /* =========================
+       ABOUT
+    ========================= */
+
+  .section-about {
+    .container {
+      flex-direction: column;
+
+      gap: 3rem;
+
+      align-items: flex-start;
+
+      .content {
+        max-width: 100%;
+      }
+
+      .about-image {
+        width: 280px;
+        height: 320px;
+
+        align-self: center;
+      }
+    }
+  }
+}
